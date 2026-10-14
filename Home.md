@@ -20,7 +20,7 @@ https://github.com/zjsu-group7/online-shop
 
 - 项目名称：在线购物系统（挑战升级项目）
 - 开发方式：Scrum，两周一个迭代
-- 技术栈：Spring Boot 3.3 + JDK 17 + Maven + H2
+- 技术栈：Spring Boot 4.0.8 + JDK 17 + Maven + H2
 - 当前迭代：迭代 1（2026-10-09 ~ 2026-11-05），目标 = 基线需求 MVP
 
 ## 阶段性报告（按轮次排序）
