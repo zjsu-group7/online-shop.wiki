@@ -56,3 +56,33 @@
 
 > 演示前必须启动：`mvn clean package` 后 `java -jar target/online-shop.jar`（pom.xml 在根目录，无需 `cd server`）；管理员账号密码见启动日志首次创建时打印的内容（默认 `seller / 12345678`）。
 > 演示脚本与现场口径在各次评审报告页中维护。
+
+## 六、迭代 2 商品域实现记录（2026-10-22 · 李婉婷）
+
+> 分支：`feature/iteration2-liwanting` ｜ 提交：`bf3275c` ｜ 19 个文件，+650 / -32
+
+### 6.1 完成清单
+
+| 任务 | 内容 | 状态 |
+|---|---|---|
+| 建表与迁移 | `Category`、`ProductImage` 实体；`Product` 增加 `categoryId` / `stock`；`Iteration2Migration` 幂等迁移 | 已完成 |
+| 类别管理 | 两级校验、同级重名、有子类别/有商品禁删 | 已完成 |
+| 发布商品改造 | 取消单商品限制；类别必填且必须二级；多图；库存；富文本过滤 | 已完成 |
+| 富文本过滤 | jsoup 白名单：允许 p/br/strong/em/u/s/ul/ol/li/h3/h4/a/img/video/source，禁 script/iframe/style 与事件属性 | 已完成 |
+| 数据库脚本 | `db/iteration2-schema.sql`（含 buyer 表，供客户域对接） | 已完成 |
+| Docker 实测 | 镜像文件已存在，实跑验证排在联调阶段 | 待验证 |
+
+### 6.2 验证结果
+
+```
+Tests run: 34, Failures: 0, Errors: 0, Skipped: 0  -- BUILD SUCCESS
+（商品交易 14 + 意向 16 + 编解码 4）
+```
+
+### 6.3 集成问题
+
+| # | 问题 | 处理 |
+|---|---|---|
+| 1 | 旧测试 `tc15RejectDuplicatePublish` 断言"已有商品在售" | 挑战需求 A 已删除该约束，改为 `tc15AllowMultipleProducts` |
+| 2 | 发布入参由 4 个字段扩到 7 个，测试编译失败 | 两个集成测试补建测试类别并通过 `categoryId` 传入 |
+| 3 | 存量商品无类别与库存 | 由 `Iteration2Migration` 在启动时兜底，不需手工执行 SQL |
