@@ -9,4 +9,5 @@
   * [阶段性评审](https://github.com/zjsu-group7/online-shop/wiki/%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1)
   * [第1次阶段性评审报告](https://github.com/zjsu-group7/online-shop/wiki/%E7%AC%AC1%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%8A%A5%E5%91%8A)
   * [第2次阶段性评审报告](https://github.com/zjsu-group7/online-shop/wiki/%E7%AC%AC2%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%8A%A5%E5%91%8A)
+  * [挑战需求A-周琳皓-浏览搜索与客户查询](https://github.com/zjsu-group7/online-shop/wiki/%E6%8C%91%E6%88%98%E9%9C%80%E6%B1%82A-%E5%91%A8%E7%90%B3%E7%9A%93-%E6%B5%8F%E8%A7%88%E6%90%9C%E7%B4%A2%E4%B8%8E%E5%AE%A2%E6%88%B7%E6%9F%A5%E8%AF%A2)
 </details>
