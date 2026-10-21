@@ -1,6 +1,6 @@
 # 挑战需求 A：周琳皓—浏览搜索与客户查询
 
-> 状态：实现与三方联调完成，功能分支待 PR 合并
+> 状态：实现与三方联调完成，PR #9 待审核合并
 >
 > 分支：`feature/iteration2-zhoulinhao-browse-orders`
 >
@@ -76,3 +76,5 @@ BUILD SUCCESS
 
 - 代码只提交到个人功能分支，通过 PR 合并，不直接修改 `main`。
 - 华天遥与邱圣洁代码仅在本地临时集成分支验证，不混入周琳皓个人 PR。
+- 功能分支：`feature/iteration2-zhoulinhao-browse-orders`
+- Pull Request：[PR #9 · 周琳皓浏览搜索与客户查询](https://github.com/zjsu-group7/online-shop/pull/9)
