@@ -1,5 +1,4 @@
 <details open>
-  <summary>▶ Pages (11)</summary>
 
   * [首页](#)
   * [基线需求](#)
