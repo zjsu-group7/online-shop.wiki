@@ -1,6 +1,6 @@
 # 挑战需求 A：周琳皓—浏览搜索与客户查询
 
-> 状态：本地完成，等待本人审核后上传
+> 状态：实现与三方联调完成，功能分支待 PR 合并
 >
 > 分支：`feature/iteration2-zhoulinhao-browse-orders`
 >
@@ -18,7 +18,7 @@
 ## 二、实现结构
 
 - `ProductQueryService` 独立承担公开查询；`ProductRepository` 增加 Specification 能力。
-- 列表使用 `ProductSummaryView`，不传输详情富文本、多图和内部交易字段。
+- 列表使用 `ProductSummaryView`，不传输详情富文本和内部交易字段；返回封面 `imageUrl` 与单元素 `images` 兼容前端。
 - 详情复用李婉婷的 `ProductImageRepository` 与安全富文本结果。
 - `SellerCustomerQueryService` 只读复用李宇轩的 `Customer / CustomerOrderLink`。
 - 客户历史复用买家“我的订单”终态聚合，保证双方成功/失败口径一致。
@@ -56,15 +56,23 @@ JAR 实际启动后完成：类别树 → 卖家登录 → 发布商品 → 组�
 
 自动测试覆盖分页 12、状态过滤、关键词/类别组合、四种排序、通配符转义、非法参数、多图顺序、富文本 XSS、存量单图、角色鉴权、脱敏、终态统计、客户隔离和 404。
 
+三方临时集成分支同时接入华天遥状态机与邱圣洁前端：
+
+```text
+mvn -B clean package
+Tests run: 75, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+页面实测通过：关键词搜索、二级类别、价格排序、详情多图与安全富文本、卖家客户列表、客户购买历史；实际成交后库存扣减并直接下架，客户历史显示“交易成功”。
+
 ## 四、尚未解决的问题
 
 1. 当前 Java 代码使用 `customers + customer_order_links`，迁移 SQL 另有 `buyers`，通知要求又是 `intention.buyer_id`；须由李婉婷统一迁移口径。
-2. 华天遥库存/状态机 Challenge A 分支尚未进入远程，无法完成成交扣库存、失败 `failedAction` 的整体联调。
-3. 邱圣洁前端 Challenge A 分支尚未进入远程，Chrome/Edge 页面联调与截图待补。
-4. 主干仍保留旧口令码与撤销意向后端能力；按分工不由本模块修改。
-5. 通知引用 SRS 第 10 章，但当前 v3 仅有第 1～9 章；本实现按 SRS 第 3～6、8～9 章及《接口设计》完成。
+2. 主干仍保留旧口令码与撤销意向后端能力；按分工不由本模块修改。
+3. 通知引用 SRS 第 10 章，但当前 v3 仅有第 1～9 章；本实现按 SRS 第 3～6、8～9 章及《接口设计》完成。
 
 ## 五、提交说明
 
-- 当前仅保存在本地功能分支与本地 Wiki，未 push、未创建 PR。
-- 审核确认后再提交自己的功能分支并通过 PR 合并，不直接修改 `main`。
+- 代码只提交到个人功能分支，通过 PR 合并，不直接修改 `main`。
+- 华天遥与邱圣洁代码仅在本地临时集成分支验证，不混入周琳皓个人 PR。
