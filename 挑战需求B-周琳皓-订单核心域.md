@@ -1,6 +1,6 @@
 # 挑战需求 B：周琳皓订单核心域
 
-> 个人功能分支：`feature/iteration4-zhoulinhao-order-core`，提交 `082e1a3`。基于李婉婷的订单/库存骨架及华天遥的购物车分支开发，等待集成。
+> 个人功能分支：`feature/iteration4-zhoulinhao-order-core`，提交 `082e1a3`。基于李婉婷的订单/库存骨架及华天遥的购物车分支开发，**已合并进 main（PR #14）**。
 
 ## 分工与实现
 
@@ -12,16 +12,16 @@
 | 整单取消 | 买家发货前、商家完成前可取消；释放每项锁定库存，订单保留为已取消 |
 | 库存与订单列表 | 下单锁库存、完成扣库存、取消释放；本人订单按创建时间和 ID 倒序分页 |
 
-买家接口暂为 `POST /api/customer/purchase-orders`、`GET /api/customer/purchase-orders?page=1&size=12`、`POST /api/customer/purchase-orders/{id}/cancel`，沿用 `X-Token` 鉴权。卖家推进和取消通过 `OrderService.advanceBySeller`、`cancelBySeller` 供李宇轩后台接入。旧 `/api/customer/orders` 属于挑战需求 A 的意向接口，最终路径需由李宇轩在《接口设计》中统一。
+结算下单接口为 `POST /api/customer/purchase-orders`、`GET /api/customer/purchase-orders?page=1&size=12`、`POST /api/customer/purchase-orders/{id}/cancel`，沿用 `X-Token` 鉴权。买家订单管理与卖家后台由李宇轩通过 `OrderGateway` 契约接入：`GET /api/orders`、`POST /api/orders/{orderNo}/cancel`、`GET /api/seller/orders`、`POST /api/seller/orders/{orderNo}/advance`、`POST /api/seller/orders/{orderNo}/cancel`。旧 `/api/customer/orders` 属挑战需求 A 的意向接口，仍保留。
 
 ## 实测与交付
 
 - `OrderServiceTest` 3 项通过：部分缺货、价格/数量快照、取消释放、跳级拒绝、成交扣库存、发货后禁止买家取消。
-- 基于华天遥集成分支执行 `mvn clean package`：103 项测试，失败 0、错误 0、跳过 0，`BUILD SUCCESS`，生成 `target/online-shop.jar`。
+- 全组集成后 `mvn clean test`：121 例，失败 0、错误 0、跳过 0，`BUILD SUCCESS`；`mvn clean package` 生成 `target/online-shop.jar`。
 - 详细接口与测试记录见个人分支的 [`docs/zhoulinhao/挑战需求B-订单核心域-接口与测试记录.md`](https://github.com/zjsu-group7/online-shop/blob/feature/iteration4-zhoulinhao-order-core/docs/zhoulinhao/%E6%8C%91%E6%88%98%E9%9C%80%E6%B1%82B-%E8%AE%A2%E5%8D%95%E6%A0%B8%E5%BF%83%E5%9F%9F-%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%AE%B0%E5%BD%95.md)。
 
-## 待联调
+## 集成状态
 
-1. 李宇轩接入卖家订单管理及最终买家订单接口路径。
-2. 李婉婷完成商品两态化、迁移与旧意向交易链路替换。
-3. 前端联调和数据库迁移后的完整端到端测试尚待全组集成。
+1. ✅ 李宇轩已接入卖家订单管理及买家订单管理接口（`OrderGateway` 契约由 `OrderGatewayAdapter` 实现并合并 main）。
+2. ⏳ 商品两态化（删除 FROZEN）与旧意向交易链路替换仍未完成（代码仍保留 FROZEN / FrozenBy）。
+3. ✅ 前端（邱圣洁）已合并，全组集成回归 `mvn clean test` 121 例全绿。
