@@ -33,8 +33,8 @@
 - 同日 `mvn clean package`：122 例，失败 0、错误 0、跳过 0，`BUILD SUCCESS`，生成 `target/online-shop.jar`。订单冲突码修正与新增测试已通过 [PR #18](https://github.com/zjsu-group7/online-shop/pull/18) 合并进 `main`。
 - 详细接口与测试记录见 [`docs/zhoulinhao/挑战需求B-订单核心域-接口与测试记录.md`](https://github.com/zjsu-group7/online-shop/blob/main/docs/zhoulinhao/%E6%8C%91%E6%88%98%E9%9C%80%E6%B1%82B-%E8%AE%A2%E5%8D%95%E6%A0%B8%E5%BF%83%E5%9F%9F-%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%AE%B0%E5%BD%95.md)。
 
-## 本次迭代的结果
-
+## 本次迭代的结果与收获
+-小组内部的合作与对接
 - 理解了下单、取消和成交属于同一条跨模块业务链：库存需要先锁定，订单终止后再释放或扣减；Spring 事务与 JPA 写锁要和业务规则一起考虑。
 - 学会先按组内分工确认数据来源和接口契约，再把自己的服务接入其他同学的模块；集成后还要重新核对实际返回码，而不只看单元测试通过。
 - 从模拟 Repository 的单元测试扩展到真实 JPA 链路测试，能更有把握地判断订单和库存是否真正一起落库；通过 PR 留下可复查的改动与测试证据。
